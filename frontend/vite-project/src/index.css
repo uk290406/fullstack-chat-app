@@ -1,0 +1,13 @@
+@config "../tailwind.config.js";
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: all;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
