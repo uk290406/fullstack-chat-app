@@ -12,10 +12,9 @@ import messageRoutes from "./routes/message.routes.js"
 
 dotenv.config({ path: fileURLToPath(new URL("../.env", import.meta.url)) })
 
-
-
 const PORT = process.env.PORT
-const __dirname =path.resolve()
+const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
+const frontendDist = path.join(projectRoot, "frontend", "vite-project", "dist")
 
 app.use(express.json({ limit: "10mb" }))
 app.use(cookieParser())
@@ -28,10 +27,10 @@ app.use("/api/auth", authRoutes)
 app.use("/api/messages", messageRoutes)
 
 if(process.env.NODE_ENV === "production"){
-    app.use(express.static(path.join(__dirname, "../frontend/dist")))
+    app.use(express.static(frontendDist))
 
-    app.get("*", (req,res) =>{
-        res.sendFile(path.join(__dirname, "../frontend", "dist", "index.html"))
+    app.get("/{*splat}", (req,res) =>{
+        res.sendFile(path.join(frontendDist, "index.html"))
     })
 }
 
